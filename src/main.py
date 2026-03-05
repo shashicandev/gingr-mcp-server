@@ -46,6 +46,56 @@ async def list_tools() -> list[types.Tool]:
                 }
             }
         ),
+
+        types.Tool(
+            name="reservations_by_owner",
+            description="Get appointments of specific owner from Gingr using the Owner ID",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "owener_id": {
+                        "type": "number",
+                        "description": "Filter by status: Only Checked In or All"
+                    }
+                }
+            }
+        ),
+
+        types.Tool(
+            name="recently_cancelled_reservations",
+            description="Get recently cancelled appointments from Gingr. Filter by date.",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "start_date": {
+                        "type": "string",
+                        "description": "Date in YYYY-MM-DD format"
+                    },
+                    "end_date": {
+                        "type": "string",
+                        "description": "Date in YYYY-MM-DD format"
+                    },
+                }
+            }
+        ),
+
+        types.Tool(
+            name="list_invoices",
+            description="Get POS transactions from Gingr.",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "from_date": {
+                        "type": "string",
+                        "description": "Date in YYYY-MM-DD format"
+                    },
+                    "to_date": {
+                        "type": "string",
+                        "description": "Date in YYYY-MM-DD format"
+                    }
+                }
+            }
+        ),
     ]
 
 
